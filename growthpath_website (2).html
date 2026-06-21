@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowthPath Consultancy — Growing Africa's Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g-ink:#0A1F12;
+  --g-deep:#0F2D1B;
+  --g-core:#1A6B3A;
+  --g-mid:#2E9E5B;
+  --g-bright:#3DBD70;
+  --g-leaf:#6DD99A;
+  --g-mist:#E6F5EC;
+  --g-fog:#F2FAF5;
+  --g-gold:#C8A84B;
+  --g-cream:#FBF8F1;
+  --g-white:#FFFFFF;
+  --g-text:#1C2E23;
+  --g-muted:#5A7363;
+  --g-border:#CBE2D3;
+  --r:0.75rem;
+  --r-lg:1.25rem;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--g-text);background:var(--g-white);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,31,18,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(61,189,112,0.15);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--g-white);letter-spacing:-0.02em;display:flex;align-items:center;gap:0.5rem}
+.nav-logo span{color:var(--g-bright)}
+.nav-dot{width:8px;height:8px;background:var(--g-bright);border-radius:50%;display:inline-block}
+.nav-links{display:flex;align-items:center;gap:2.5rem}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.875rem;font-weight:500;letter-spacing:0.01em;transition:color 0.2s}
+.nav-links a:hover{color:var(--g-bright)}
+.nav-cta{background:var(--g-bright);color:var(--g-ink);padding:0.5rem 1.25rem;border-radius:100px;font-size:0.875rem;font-weight:600;text-decoration:none;transition:background 0.2s,transform 0.15s}
+.nav-cta:hover{background:var(--g-leaf);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--g-ink);display:flex;align-items:center;padding:8rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:60%;height:120%;background:radial-gradient(ellipse at center,rgba(46,158,91,0.12) 0%,transparent 65%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(61,189,112,0.4),transparent)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1200px;margin:0 auto;width:100%;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(61,189,112,0.12);border:1px solid rgba(61,189,112,0.3);color:var(--g-bright);font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.375rem 0.875rem;border-radius:100px;margin-bottom:1.5rem}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,4rem);line-height:1.08;letter-spacing:-0.03em;color:var(--g-white);margin-bottom:1.5rem}
+.hero h1 .accent{color:var(--g-bright)}
+.hero-sub{font-size:1.075rem;color:rgba(255,255,255,0.6);line-height:1.7;max-width:480px;margin-bottom:2.5rem}
+.hero-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--g-bright);color:var(--g-ink);padding:0.875rem 2rem;border-radius:100px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:background 0.2s,transform 0.15s;display:inline-block}
+.btn-primary:hover{background:var(--g-leaf);transform:translateY(-2px)}
+.btn-ghost{color:var(--g-white);padding:0.875rem 1.75rem;border-radius:100px;font-weight:500;font-size:0.95rem;text-decoration:none;border:1px solid rgba(255,255,255,0.25);transition:border-color 0.2s,color 0.2s;display:inline-block}
+.btn-ghost:hover{border-color:var(--g-bright);color:var(--g-bright)}
+.hero-visual{display:flex;flex-direction:column;gap:1rem}
+.stat-card{background:rgba(255,255,255,0.05);border:1px solid rgba(61,189,112,0.2);border-radius:var(--r-lg);padding:1.5rem;transition:border-color 0.3s}
+.stat-card:hover{border-color:rgba(61,189,112,0.5)}
+.stat-card .num{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:var(--g-bright);line-height:1}
+.stat-card .lbl{font-size:0.875rem;color:rgba(255,255,255,0.5);margin-top:0.25rem}
+.stat-card .desc{font-size:0.8rem;color:rgba(255,255,255,0.35);margin-top:0.5rem}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ticker{background:rgba(46,158,91,0.1);border:1px solid rgba(46,158,91,0.25);border-radius:var(--r);padding:1rem 1.25rem;display:flex;align-items:center;gap:0.75rem}
+.ticker-dot{width:6px;height:6px;background:var(--g-bright);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+.ticker p{font-size:0.8rem;color:rgba(255,255,255,0.6)}
+.ticker strong{color:var(--g-white)}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--g-core);padding:0.875rem 0;overflow:hidden;border-top:1px solid rgba(0,0,0,0.15);border-bottom:1px solid rgba(0,0,0,0.15)}
+.marquee-track{display:flex;gap:0;animation:scroll 30s linear infinite;width:max-content}
+.marquee-item{white-space:nowrap;font-size:0.8rem;font-weight:600;color:rgba(255,255,255,0.7);letter-spacing:0.08em;text-transform:uppercase;padding:0 2.5rem}
+.marquee-item::after{content:'✦';margin-left:2.5rem;color:var(--g-bright);opacity:0.6}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION SHARED */
+section{padding:6rem 2rem}
+.section-inner{max-width:1200px;margin:0 auto}
+.eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--g-core);margin-bottom:0.75rem}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;color:var(--g-ink);margin-bottom:1rem}
+.section-sub{font-size:1rem;color:var(--g-muted);line-height:1.7;max-width:520px}
+
+/* ABOUT */
+.about{background:var(--g-fog)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-copy .section-sub{max-width:100%;margin-bottom:2rem}
+.value-list{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
+.value-item{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.25rem;background:var(--g-white);border-radius:var(--r);border:1px solid var(--g-border)}
+.value-icon{width:36px;height:36px;border-radius:8px;background:var(--g-mist);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+.value-item h4{font-size:0.875rem;font-weight:600;color:var(--g-ink);margin-bottom:0.2rem}
+.value-item p{font-size:0.8rem;color:var(--g-muted);line-height:1.5}
+.about-visual{display:flex;flex-direction:column;gap:1.5rem}
+.year-badge{background:var(--g-core);color:var(--g-white);display:inline-block;padding:0.5rem 1.25rem;border-radius:100px;font-size:0.8rem;font-weight:600;letter-spacing:0.05em;margin-bottom:1rem}
+.mission-block{background:var(--g-ink);border-radius:var(--r-lg);padding:2rem;color:var(--g-white)}
+.mission-block blockquote{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;line-height:1.4;color:var(--g-white);border-left:3px solid var(--g-bright);padding-left:1.25rem;margin-bottom:1.5rem}
+.mission-sub{font-size:0.85rem;color:rgba(255,255,255,0.5)}
+.africa-map{background:rgba(61,189,112,0.06);border:1px solid rgba(61,189,112,0.2);border-radius:var(--r-lg);padding:1.5rem;text-align:center}
+.africa-map svg{width:100%;max-width:180px;height:auto;margin:0 auto;display:block}
+.africa-map p{font-size:0.75rem;color:var(--g-muted);margin-top:0.75rem}
+
+/* SERVICES */
+.services{background:var(--g-white)}
+.services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;gap:2rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.service-card{border:1px solid var(--g-border);border-radius:var(--r-lg);padding:2rem;background:var(--g-white);transition:border-color 0.25s,transform 0.25s}
+.service-card:hover{border-color:var(--g-mid);transform:translateY(-4px)}
+.service-card.featured{background:var(--g-ink);border-color:var(--g-core)}
+.service-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;font-size:1.4rem;background:var(--g-mist)}
+.service-card.featured .service-icon{background:rgba(61,189,112,0.15)}
+.service-card h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--g-ink);margin-bottom:0.6rem}
+.service-card.featured h3{color:var(--g-white)}
+.service-card p{font-size:0.85rem;color:var(--g-muted);line-height:1.65}
+.service-card.featured p{color:rgba(255,255,255,0.55)}
+.service-tag{display:inline-block;margin-top:1.25rem;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--g-core);background:var(--g-mist);padding:0.3rem 0.75rem;border-radius:100px}
+.service-card.featured .service-tag{color:var(--g-bright);background:rgba(61,189,112,0.12)}
+
+/* PROCESS */
+.process{background:var(--g-fog)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3.5rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:2.75rem;left:calc(12.5% + 1.5rem);right:calc(12.5% + 1.5rem);height:1px;background:repeating-linear-gradient(90deg,var(--g-border) 0,var(--g-border) 6px,transparent 6px,transparent 14px)}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--g-ink);color:var(--g-bright);font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;border:3px solid var(--g-core);z-index:1}
+.step h4{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--g-ink);margin-bottom:0.4rem}
+.step p{font-size:0.8rem;color:var(--g-muted);line-height:1.55}
+
+/* WHY US */
+.why{background:var(--g-ink);position:relative;overflow:hidden}
+.why::before{content:'';position:absolute;top:0;right:0;width:50%;height:100%;background:radial-gradient(ellipse at right center,rgba(46,158,91,0.1) 0%,transparent 60%);pointer-events:none}
+.why .section-title{color:var(--g-white)}
+.why .eyebrow{color:var(--g-bright)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3rem}
+.why-features{display:flex;flex-direction:column;gap:1.5rem}
+.why-feat{display:flex;gap:1.25rem;align-items:flex-start}
+.feat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:rgba(61,189,112,0.25);line-height:1;width:2.5rem;flex-shrink:0}
+.feat-body h4{font-size:0.95rem;font-weight:600;color:var(--g-white);margin-bottom:0.3rem}
+.feat-body p{font-size:0.83rem;color:rgba(255,255,255,0.45);line-height:1.6}
+.why-metrics{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.metric{background:rgba(255,255,255,0.04);border:1px solid rgba(61,189,112,0.15);border-radius:var(--r-lg);padding:1.75rem 1.5rem}
+.metric .big{font-family:'Syne',sans-serif;font-size:2.75rem;font-weight:800;color:var(--g-bright);line-height:1}
+.metric .unit{font-size:1rem;color:var(--g-mid)}
+.metric .label{font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:0.4rem;line-height:1.4}
+
+/* TESTIMONIALS */
+.testi{background:var(--g-white)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.testi-card{border:1px solid var(--g-border);border-radius:var(--r-lg);padding:2rem;background:var(--g-white)}
+.quote-mark{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--g-bright);line-height:0.8;margin-bottom:0.75rem}
+.testi-card blockquote{font-size:0.9rem;color:var(--g-text);line-height:1.7;margin-bottom:1.5rem;font-style:italic}
+.testi-meta{display:flex;align-items:center;gap:0.75rem;padding-top:1rem;border-top:1px solid var(--g-border)}
+.avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;flex-shrink:0}
+.testi-meta h5{font-size:0.85rem;font-weight:600;color:var(--g-ink)}
+.testi-meta span{font-size:0.75rem;color:var(--g-muted)}
+
+/* CTA SECTION */
+.cta-section{background:var(--g-core);text-align:center;padding:7rem 2rem}
+.cta-inner{max-width:700px;margin:0 auto}
+.cta-section .eyebrow{color:rgba(255,255,255,0.6)}
+.cta-section h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-0.03em;color:var(--g-white);margin-bottom:1.25rem;line-height:1.1}
+.cta-section p{font-size:1rem;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:2.5rem}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.btn-white{background:var(--g-white);color:var(--g-core);padding:0.9rem 2.25rem;border-radius:100px;font-weight:700;font-size:1rem;text-decoration:none;display:inline-block;transition:transform 0.15s,box-shadow 0.15s}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+.btn-outline-white{border:1.5px solid rgba(255,255,255,0.5);color:var(--g-white);padding:0.9rem 2rem;border-radius:100px;font-weight:500;font-size:1rem;text-decoration:none;display:inline-block;transition:border-color 0.2s}
+.btn-outline-white:hover{border-color:var(--g-white)}
+
+/* CONTACT */
+.contact{background:var(--g-fog);padding:6rem 2rem}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.contact-item{display:flex;align-items:flex-start;gap:1rem}
+.c-icon{width:40px;height:40px;border-radius:10px;background:var(--g-mist);border:1px solid var(--g-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;color:var(--g-core)}
+.contact-item h5{font-size:0.85rem;font-weight:600;color:var(--g-ink);margin-bottom:0.2rem}
+.contact-item p{font-size:0.83rem;color:var(--g-muted)}
+.contact-form{background:var(--g-white);border:1px solid var(--g-border);border-radius:var(--r-lg);padding:2.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1.25rem}
+.field label{font-size:0.78rem;font-weight:600;color:var(--g-ink);letter-spacing:0.02em}
+.field input,.field select,.field textarea{border:1px solid var(--g-border);border-radius:var(--r);padding:0.7rem 1rem;font-family:'Inter',sans-serif;font-size:0.875rem;color:var(--g-text);background:var(--g-white);outline:none;transition:border-color 0.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--g-mid)}
+.field textarea{resize:vertical;min-height:110px}
+.field select{appearance:none;cursor:pointer}
+.submit-btn{width:100%;background:var(--g-core);color:var(--g-white);border:none;padding:0.875rem;border-radius:100px;font-family:'Inter',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.15s}
+.submit-btn:hover{background:var(--g-mid);transform:translateY(-1px)}
+
+/* FOOTER */
+footer{background:var(--g-ink);padding:4rem 2rem 2rem;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.07)}
+.footer-brand .nav-logo{margin-bottom:1rem;font-size:1.3rem}
+.footer-brand p{font-size:0.83rem;color:rgba(255,255,255,0.4);line-height:1.65;max-width:260px}
+.footer-col h5{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1.25rem}
+.footer-col a{display:block;font-size:0.85rem;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:0.6rem;transition:color 0.2s}
+.footer-col a:hover{color:var(--g-bright)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;max-width:1200px;margin:0 auto;gap:1rem;flex-wrap:wrap}
+.footer-bottom p{font-size:0.8rem;color:rgba(255,255,255,0.3)}
+.footer-badge{font-size:0.72rem;color:rgba(61,189,112,0.6);background:rgba(61,189,112,0.07);border:1px solid rgba(61,189,112,0.15);padding:0.3rem 0.75rem;border-radius:100px}
+
+.reach-btn{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.78rem;font-weight:600;padding:0.4rem 0.9rem;border-radius:100px;text-decoration:none;transition:opacity 0.2s;color:#fff}
+.reach-btn:hover{opacity:0.85}
+.whatsapp-btn{background:#25D366}
+.call-btn{background:var(--g-core)}
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-grid,.about-grid,.why-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .process-steps{grid-template-columns:1fr 1fr;gap:2rem}
+  .process-steps::before{display:none}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .services-header{flex-direction:column;align-items:flex-start}
+  .why-metrics{margin-top:0}
+}
+@media(max-width:600px){
+  nav{padding:0 1rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.25rem}
+  .services-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr}
+  .why-metrics{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .marquee-track{animation:none}
+  .ticker-dot{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-dot"></span>
+    Growth<span>Path</span>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#process">Our Process</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-copy reveal">
+      <div class="hero-eyebrow">
+        <span class="nav-dot" style="width:6px;height:6px;"></span>
+        Est. 2026 · Pan-African Consulting
+      </div>
+      <h1>
+        We build<br>
+        <span class="accent">Africa's</span><br>
+        next great<br>businesses.
+      </h1>
+      <p class="hero-sub">GrowthPath Consultancy partners with startups, SMEs, and enterprises to unlock performance, profitability, and long-term growth — built for the African market.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">Explore our services</a>
+        <a href="#contact" class="btn-ghost">Book a free call</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal" style="transition-delay:0.15s">
+      <div class="ticker" style="margin-bottom:0.25rem">
+        <span class="ticker-dot"></span>
+        <p><strong>Now accepting clients</strong> — Strategic advisory, financial planning & market research</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="num">3+</div>
+          <div class="lbl">Service Pillars</div>
+          <div class="desc">Strategy · Finance · Growth</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">54</div>
+          <div class="lbl">African Markets</div>
+          <div class="desc">Pan-continent vision</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="font-size:1.75rem;">Growing Africa's Future</div>
+        <div class="lbl" style="margin-top:0.5rem">Data-driven decisions. People-first consulting. Results that last.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Strategic Advisory</span>
+    <span class="marquee-item">Financial Planning</span>
+    <span class="marquee-item">Market Research</span>
+    <span class="marquee-item">Business Development</span>
+    <span class="marquee-item">Organizational Management</span>
+    <span class="marquee-item">SME Acceleration</span>
+    <span class="marquee-item">Investor Readiness</span>
+    <span class="marquee-item">Pan-African Growth</span>
+    <span class="marquee-item">Strategic Advisory</span>
+    <span class="marquee-item">Financial Planning</span>
+    <span class="marquee-item">Market Research</span>
+    <span class="marquee-item">Business Development</span>
+    <span class="marquee-item">Organizational Management</span>
+    <span class="marquee-item">SME Acceleration</span>
+    <span class="marquee-item">Investor Readiness</span>
+    <span class="marquee-item">Pan-African Growth</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <div class="eyebrow">Who we are</div>
+        <h2 class="section-title">Built for African business. Built to last.</h2>
+        <p class="section-sub">GrowthPath Consultancy was founded in 2026 with a single conviction: African businesses deserve world-class strategic guidance — built for their context, not borrowed from abroad.</p>
+        <div class="value-list">
+          <div class="value-item">
+            <div class="value-icon">🎯</div>
+            <div>
+              <h4>Africa-first methodology</h4>
+              <p>Every strategy is designed for African market realities — not imported Western frameworks retrofitted to local contexts.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">📊</div>
+            <div>
+              <h4>Data-driven by design</h4>
+              <p>We pair deep market intelligence with human expertise. Every recommendation is grounded in evidence, not instinct alone.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🤝</div>
+            <div>
+              <h4>End-to-end partnership</h4>
+              <p>We stay with you from first strategy session through execution — not just deliverables, but sustained results.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal" style="transition-delay:0.15s">
+        <div class="year-badge">Founded 2026</div>
+        <div class="mission-block">
+          <blockquote>"To become Africa's most trusted consultancy — supporting thousands of businesses in achieving growth, innovation, and long-term success."</blockquote>
+          <p class="mission-sub">Long-term vision · GrowthPath Consultancy</p>
+        </div>
+        <div class="africa-map">
+          <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Africa outline map">
+            <path d="M80,10 L120,10 L140,30 L155,60 L158,90 L155,120 L150,145 L140,165 L130,185 L120,205 L110,225 L100,235 L90,225 L80,205 L70,185 L60,165 L50,145 L45,120 L42,90 L45,60 L60,30 Z" stroke="#2E9E5B" stroke-width="1.5" fill="rgba(61,189,112,0.08)"/>
+            <circle cx="100" cy="120" r="4" fill="#3DBD70"/>
+            <circle cx="100" cy="120" r="8" fill="rgba(61,189,112,0.2)"/>
+          </svg>
+          <p>Pan-African reach — local expertise</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <div>
+        <div class="eyebrow">What we do</div>
+        <h2 class="section-title">Services built for every stage of growth</h2>
+      </div>
+      <p class="section-sub" style="margin:0">From early-stage startups to enterprise transformation — we have the expertise your business needs right now.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon">🗺️</div>
+        <h3>Strategic Advisory</h3>
+        <p>Business model design, competitive analysis, and long-term roadmapping tailored to your market position and growth ambitions.</p>
+        <span class="service-tag">Core service</span>
+      </div>
+      <div class="service-card featured">
+        <div class="service-icon">💹</div>
+        <h3>Financial Planning</h3>
+        <p>Cash flow optimization, fundraising strategy, investor readiness, and financial modeling to put your business on solid ground.</p>
+        <span class="service-tag">Most popular</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔍</div>
+        <h3>Market Research</h3>
+        <p>Deep industry analysis, consumer insights, competitor landscapes, and go-to-market strategy backed by real African market data.</p>
+        <span class="service-tag">Core service</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚀</div>
+        <h3>Business Development</h3>
+        <p>Partnership brokering, sales process design, revenue optimization, and brand positioning to accelerate top-line growth.</p>
+        <span class="service-tag">Growth service</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3>Organizational Management</h3>
+        <p>Structure design, HR strategy, leadership coaching, and process optimization so your organization scales without breaking.</p>
+        <span class="service-tag">Scale service</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>SME Accelerator</h3>
+        <p>Structured cohort programs that take growth-stage businesses through a proven framework for breakthrough results in 90 days.</p>
+        <span class="service-tag">Program</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-inner">
+    <div class="eyebrow reveal">How we work</div>
+    <h2 class="section-title reveal">A proven four-step process</h2>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h4>Discovery</h4>
+        <p>We start with a deep-dive assessment of your business — strengths, gaps, opportunities, and where you want to go.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:0.1s">
+        <div class="step-num">02</div>
+        <h4>Strategy</h4>
+        <p>We build a clear, evidence-backed roadmap with defined milestones and measurable outcomes tied to your goals.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:0.2s">
+        <div class="step-num">03</div>
+        <h4>Execution</h4>
+        <p>We work alongside your team — implementing, refining, and navigating challenges as they emerge in real time.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:0.3s">
+        <div class="step-num">04</div>
+        <h4>Growth</h4>
+        <p>We track results, report on impact, and evolve the strategy so momentum compounds and growth becomes self-sustaining.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="section-inner">
+    <div class="eyebrow">Why GrowthPath</div>
+    <h2 class="section-title">The consultancy built for Africa's future</h2>
+    <div class="why-grid">
+      <div class="why-features reveal">
+        <div class="why-feat">
+          <div class="feat-num">01</div>
+          <div class="feat-body">
+            <h4>Africa-first, not Africa-adapted</h4>
+            <p>We don't take Western consulting frameworks and apply them here. We build strategies from the ground up for African market dynamics.</p>
+          </div>
+        </div>
+        <div class="why-feat">
+          <div class="feat-num">02</div>
+          <div class="feat-body">
+            <h4>Multi-segment expertise</h4>
+            <p>Whether you're a day-one founder or a 200-person enterprise, our team has the depth to meet you exactly where you are.</p>
+          </div>
+        </div>
+        <div class="why-feat">
+          <div class="feat-num">03</div>
+          <div class="feat-body">
+            <h4>Full-cycle partnership</h4>
+            <p>We don't hand you a 60-slide deck and disappear. We stay with you through execution, iteration, and sustained growth.</p>
+          </div>
+        </div>
+        <div class="why-feat">
+          <div class="feat-num">04</div>
+          <div class="feat-body">
+            <h4>Digital-ready delivery</h4>
+            <p>Our consulting is built to scale across borders. Clients across Africa access our expertise remotely without compromising quality.</p>
+          </div>
+        </div>
+      </div>
+      <div class="why-metrics reveal" style="transition-delay:0.15s">
+        <div class="metric">
+          <div class="big">6<span class="unit">+</span></div>
+          <div class="label">Revenue streams to diversify your business model</div>
+        </div>
+        <div class="metric">
+          <div class="big">54<span class="unit"></span></div>
+          <div class="label">African markets in our long-term expansion vision</div>
+        </div>
+        <div class="metric">
+          <div class="big">3<span class="unit">×</span></div>
+          <div class="label">Average growth phase acceleration for our clients</div>
+        </div>
+        <div class="metric">
+          <div class="big">90<span class="unit">d</span></div>
+          <div class="label">Time to measurable results in our accelerator program</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="testimonials">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Client voices</div>
+    <h2 class="section-title reveal">Results speak for themselves</h2>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <blockquote>GrowthPath didn't just give us a strategy — they helped us understand our market in a way we never had before. Six months later, our revenue had grown by 40%.</blockquote>
+        <div class="testi-meta">
+          <div class="avatar" style="background:#E6F5EC;color:#1A6B3A">AM</div>
+          <div>
+            <h5>Amara Mensah</h5>
+            <span>CEO, BrightTech Ghana</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <blockquote>Their financial planning support was game-changing. We went from cash flow chaos to a structured model that gave us the confidence to approach investors.</blockquote>
+        <div class="testi-meta">
+          <div class="avatar" style="background:#FBF8F1;color:#C8A84B">KO</div>
+          <div>
+            <h5>Kwame Osei</h5>
+            <span>Founder, Kibo Ventures Kenya</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <blockquote>What sets GrowthPath apart is that they actually understand how business works here. No cookie-cutter solutions — everything was built around our specific context.</blockquote>
+        <div class="testi-meta">
+          <div class="avatar" style="background:#E6F1FB;color:#185FA5">FN</div>
+          <div>
+            <h5>Fatima Ndlovu</h5>
+            <span>Director, Umoja Trade South Africa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <div class="eyebrow">Ready to grow?</div>
+    <h2>Your business's next chapter starts here.</h2>
+    <p>Join a growing community of African entrepreneurs and enterprises who've chosen GrowthPath as their partner for lasting success. Let's start with a conversation.</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn-white">Book a free consultation</a>
+      <a href="#services" class="btn-outline-white">View all services</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Get in touch</div>
+        <h2 class="section-title">Let's talk about your business</h2>
+        <p class="section-sub">Whether you're just starting out or looking to scale, we want to hear about where you are and where you want to go.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="c-icon">📍</div>
+            <div>
+              <h5>Headquarters</h5>
+              <p>Nairobi, Kenya · Pan-African operations</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">✉️</div>
+            <div>
+              <h5>Email us</h5>
+              <p>hello@growthpathconsultancy.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📞</div>
+            <div>
+              <h5>Call or WhatsApp</h5>
+              <p style="margin-bottom:0.6rem">0745 803 091</p>
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
+                <a href="https://wa.me/254745803091?text=Hi%20GrowthPath%2C%20I%20would%20like%20to%20inquire%20about%20your%20consulting%20services." target="_blank" class="reach-btn whatsapp-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  WhatsApp
+                </a>
+                <a href="tel:+254745803091" class="reach-btn call-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-.53a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                  Call us
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">🕐</div>
+            <div>
+              <h5>Response time</h5>
+              <p>We reply within 24 hours, Monday–Friday</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="field">
+              <label>First name</label>
+              <input type="text" placeholder="James">
+            </div>
+            <div class="field">
+              <label>Last name</label>
+              <input type="text" placeholder="Mwangi">
+            </div>
+          </div>
+          <div class="field">
+            <label>Email address</label>
+            <input type="email" placeholder="you@company.com">
+          </div>
+          <div class="field">
+            <label>Business name</label>
+            <input type="text" placeholder="Your company name">
+          </div>
+          <div class="field">
+            <label>What do you need help with?</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>Strategic Advisory</option>
+              <option>Financial Planning</option>
+              <option>Market Research</option>
+              <option>Business Development</option>
+              <option>Organizational Management</option>
+              <option>SME Accelerator Program</option>
+              <option>Not sure — let's talk</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tell us about your business</label>
+            <textarea placeholder="Share a bit about where you are and what you're hoping to achieve..."></textarea>
+          </div>
+          <button class="submit-btn" onclick="handleSubmit(this)">Send message →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:1.3rem;margin-bottom:1rem">
+        <span class="nav-dot"></span>
+        Growth<span>Path</span>
+      </div>
+      <p>Professional business consultancy dedicated to helping African businesses grow, innovate, and achieve lasting success.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="#services">Strategic Advisory</a>
+      <a href="#services">Financial Planning</a>
+      <a href="#services">Market Research</a>
+      <a href="#services">Business Development</a>
+      <a href="#services">SME Accelerator</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#about">About Us</a>
+      <a href="#why">Why GrowthPath</a>
+      <a href="#process">Our Process</a>
+      <a href="#testimonials">Client Stories</a>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <a href="#contact">Contact Us</a>
+      <a href="#contact">Book a Call</a>
+      <a href="mailto:hello@growthpathconsultancy.com">Email</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 GrowthPath Consultancy. All rights reserved.</p>
+    <span class="footer-badge">Growing Africa's Future</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+(function(){emailjs.init({publicKey:"At9DMq6yyp9oIXuTo3EiR"});})();
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => io.observe(el));
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.background = window.scrollY > 60 ? 'rgba(10,31,18,0.98)' : 'rgba(10,31,18,0.96)';
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+function showStatus(msg, success) {
+  const s = document.getElementById('gp-form-status');
+  s.style.display = 'block';
+  s.style.background = success ? '#E6F5EC' : '#FEE2E2';
+  s.style.color = success ? '#1A6B3A' : '#991B1B';
+  s.style.border = success ? '1px solid #CBE2D3' : '1px solid #FECACA';
+  s.textContent = msg;
+}
+
+async function handleSubmit(btn) {
+  const fname = document.getElementById('gp-fname').value.trim();
+  const lname = document.getElementById('gp-lname').value.trim();
+  const email = document.getElementById('gp-email').value.trim();
+  const biz   = document.getElementById('gp-biz').value.trim();
+  const service = document.getElementById('gp-service').value;
+  const msg   = document.getElementById('gp-msg').value.trim();
+
+  if (!fname || !email || !msg) {
+    showStatus('Please fill in your name, email, and message before sending.', false);
+    return;
+  }
+
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  btn.style.opacity = '0.7';
+
+  const templateParams = {
+    from_name: fname + ' ' + lname,
+    from_email: email,
+    business_name: biz || 'Not provided',
+    service_needed: service || 'Not specified',
+    message: msg,
+    to_name: 'GrowthPath Consultancy'
+  };
+
+  try {
+    await emailjs.send('service_iz0aowf', 'template_growthpath', templateParams);
+    btn.textContent = '✓ Message sent!';
+    btn.style.background = '#1A6B3A';
+    btn.style.opacity = '1';
+    showStatus('Your message has been sent successfully. We will get back to you within 24 hours!', true);
+    // Also open WhatsApp with a summary
+    const waText = encodeURIComponent(
+      'Hi GrowthPath! I just filled in your contact form.\n' +
+      'Name: ' + fname + ' ' + lname + '\n' +
+      'Email: ' + email + '\n' +
+      'Business: ' + (biz || 'N/A') + '\n' +
+      'Service: ' + (service || 'N/A') + '\n' +
+      'Message: ' + msg
+    );
+    setTimeout(() => { window.open('https://wa.me/254745803091?text=' + waText, '_blank'); }, 800);
+  } catch(err) {
+    btn.textContent = 'Send message →';
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    showStatus('Something went wrong. Please try WhatsApp or call us directly on 0745 803 091.', false);
+  }
+}
+</script>
+</body>
+</html>
